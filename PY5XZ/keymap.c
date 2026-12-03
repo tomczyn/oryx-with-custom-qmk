@@ -23,6 +23,22 @@ enum custom_keycodes {
   ST_MACRO_8,
   ST_MACRO_9,
   ST_MACRO_10,
+  COMBO_POS_8,
+  COMBO_POS_9,
+  COMBO_POS_10,
+  COMBO_POS_11,
+  COMBO_POS_14,
+  COMBO_POS_15,
+  COMBO_POS_16,
+  COMBO_POS_20,
+  COMBO_POS_21,
+  COMBO_POS_22,
+  COMBO_POS_23,
+  COMBO_POS_33,
+  COMBO_POS_34,
+  COMBO_POS_44,
+  COMBO_POS_45,
+  COMBO_POS_47,
 };
 
 
@@ -37,15 +53,15 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                                     LT(1, KC_R),    MT(MOD_LGUI, KC_ENTER),                                LT(2, KC_BSPC), MT(MOD_LCTL, KC_SPACE)
   ),
   [1] = LAYOUT_voyager(
-    KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_AUDIO_VOL_DOWN,KC_AUDIO_VOL_UP,                                KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, 
-    KC_TRANSPARENT, NAVIGATOR_DEC_CPI,NAVIGATOR_INC_CPI,QK_LLCK,        KC_MS_BTN3,     KC_MEDIA_PLAY_PAUSE,                                KC_PLUS,        KC_7,           KC_8,           KC_9,           KC_ASTR,        KC_TRANSPARENT, 
+    NAVIGATOR_INC_CPI,NAVIGATOR_CLEAR_SPEED,TOGGLE_TURBO,   TOGGLE_AIM,     KC_TRANSPARENT, KC_MEDIA_PLAY_PAUSE,                                KC_AUDIO_VOL_DOWN,KC_AUDIO_VOL_UP,KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, 
+    NAVIGATOR_DEC_CPI,QK_LLCK,        NAVIGATOR_TURBO,NAVIGATOR_AIM,  KC_MS_BTN3,     KC_TRANSPARENT,                                 KC_PLUS,        KC_7,           KC_8,           KC_9,           KC_ASTR,        KC_TRANSPARENT, 
     KC_TRANSPARENT, KC_LEFT_GUI,    KC_LEFT_CTRL,   DRAG_SCROLL,    KC_MS_BTN1,     KC_MS_BTN2,                                     KC_MINUS,       KC_4,           KC_5,           KC_6,           KC_SLASH,       KC_TRANSPARENT, 
     KC_TRANSPARENT, KC_LEFT_ALT,    KC_LEFT_SHIFT,  TOGGLE_SCROLL,  LGUI(KC_SPACE), LCTL(KC_SPACE),                                 KC_DOT,         KC_1,           KC_2,           KC_3,           KC_EQUAL,       KC_TRANSPARENT, 
                                                     KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_0,           KC_COMMA
   ),
   [2] = LAYOUT_voyager(
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_PSCR,        KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, 
-    KC_TRANSPARENT, KC_F9,          KC_F10,         KC_F11,         KC_F12,         KC_TRANSPARENT,                                 KC_ESCAPE,      KC_PAGE_UP,     KC_UP,          KC_PGDN,        KC_HOME,        KC_TRANSPARENT, 
+    KC_TRANSPARENT, KC_F9,          KC_F10,         KC_F11,         KC_F12,         KC_LEFT_GUI,                                    KC_ESCAPE,      KC_PAGE_UP,     KC_UP,          KC_PGDN,        KC_HOME,        KC_TRANSPARENT, 
     KC_TRANSPARENT, KC_F5,          KC_F6,          KC_F7,          KC_F8,          KC_LEFT_CTRL,                                   LCTL(KC_BSPC),  KC_LEFT,        KC_DOWN,        KC_RIGHT,       KC_END,         KC_TRANSPARENT, 
     LALT(LGUI(KC_ENTER)),KC_F1,          KC_F2,          KC_F3,          KC_F4,          LSFT(KC_LEFT_CTRL),                                LALT(KC_BSPC),  KC_LBRC,        KC_RBRC,        KC_INSERT,      KC_DELETE,      LALT(LGUI(KC_BSPC)),
                                                     LALT(KC_LEFT_GUI),KC_TAB,                                         KC_TRANSPARENT, KC_TRANSPARENT
@@ -71,6 +87,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_TRANSPARENT, KC_EXLM,        KC_AMPR,        KC_CIRC,        KC_DLR,         KC_PERC,                                        KC_BSLS,        KC_EQUAL,       KC_PLUS,        KC_SCLN,        KC_LABK,        KC_TRANSPARENT, 
                                                     KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_ENTER,       LCTL(KC_SPACE)
   ),
+  [6] = LAYOUT_voyager(
+    KC_NO,          KC_NO,          KC_NO,          KC_NO,          KC_NO,          KC_NO,                                          KC_NO,          KC_NO,          KC_NO,          KC_NO,          KC_NO,          KC_NO,          
+    KC_NO,          KC_NO,          COMBO_POS_8,    COMBO_POS_9,    COMBO_POS_10,   COMBO_POS_11,                                   KC_NO,          COMBO_POS_33,   COMBO_POS_34,   KC_NO,          KC_NO,          KC_NO,          
+    KC_NO,          KC_NO,          COMBO_POS_14,   COMBO_POS_15,   COMBO_POS_16,   KC_NO,                                          KC_NO,          KC_NO,          KC_NO,          KC_NO,          KC_NO,          KC_NO,          
+    KC_NO,          KC_NO,          COMBO_POS_20,   COMBO_POS_21,   COMBO_POS_22,   COMBO_POS_23,                                   COMBO_POS_44,   COMBO_POS_45,   KC_NO,          COMBO_POS_47,   KC_NO,          KC_NO,          
+                                                    KC_NO,          KC_NO,                                          KC_NO,          KC_NO
+  ),
 };
 
 const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT(
@@ -81,48 +104,69 @@ const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT(
   '*', '*', '*', '*'
 );
 
-const uint16_t PROGMEM combo0[] = { KC_U, KC_Y, COMBO_END};
-const uint16_t PROGMEM combo1[] = { KC_DOT, KC_1, COMBO_END};
-const uint16_t PROGMEM combo2[] = { KC_C, KC_D, COMBO_END};
-const uint16_t PROGMEM combo3[] = { KC_F, KC_M, COMBO_END};
-const uint16_t PROGMEM combo4[] = { KC_M, KC_V, COMBO_END};
-const uint16_t PROGMEM combo5[] = { KC_L, KC_D, COMBO_END};
-const uint16_t PROGMEM combo6[] = { KC_F, KC_P, COMBO_END};
-const uint16_t PROGMEM combo7[] = { KC_D, KC_G, COMBO_END};
-const uint16_t PROGMEM combo8[] = { KC_P, KC_M, COMBO_END};
-const uint16_t PROGMEM combo9[] = { KC_N, KC_T, COMBO_END};
-const uint16_t PROGMEM combo10[] = { KC_S, KC_T, COMBO_END};
-const uint16_t PROGMEM combo11[] = { KC_S, KC_N, COMBO_END};
-const uint16_t PROGMEM combo12[] = { KC_SCLN, KC_U, COMBO_END};
-const uint16_t PROGMEM combo13[] = { KC_DOT, KC_QUOTE, COMBO_END};
-const uint16_t PROGMEM combo14[] = { KC_N, KC_M, COMBO_END};
+const uint16_t PROGMEM combo0[] = { COMBO_POS_45, COMBO_POS_47, COMBO_END};
+const uint16_t PROGMEM combo1[] = { COMBO_POS_20, COMBO_POS_22, COMBO_END};
+const uint16_t PROGMEM combo2[] = { COMBO_POS_8, COMBO_POS_9, COMBO_END};
+const uint16_t PROGMEM combo3[] = { COMBO_POS_9, COMBO_POS_11, COMBO_END};
+const uint16_t PROGMEM combo4[] = { COMBO_POS_21, COMBO_POS_22, COMBO_END};
+const uint16_t PROGMEM combo5[] = { COMBO_POS_8, COMBO_POS_10, COMBO_END};
+const uint16_t PROGMEM combo6[] = { COMBO_POS_22, COMBO_POS_23, COMBO_END};
+const uint16_t PROGMEM combo7[] = { COMBO_POS_10, COMBO_POS_9, COMBO_END};
+const uint16_t PROGMEM combo8[] = { COMBO_POS_15, COMBO_POS_16, COMBO_END};
+const uint16_t PROGMEM combo9[] = { COMBO_POS_14, COMBO_POS_16, COMBO_END};
+const uint16_t PROGMEM combo10[] = { COMBO_POS_14, COMBO_POS_15, COMBO_END};
+const uint16_t PROGMEM combo11[] = { COMBO_POS_44, COMBO_POS_45, COMBO_END};
+const uint16_t PROGMEM combo12[] = { COMBO_POS_33, COMBO_POS_34, COMBO_END};
 
 combo_t key_combos[COMBO_COUNT] = {
     COMBO(combo0, ST_MACRO_0),
-    COMBO(combo1, KC_BSPC),
-    COMBO(combo2, ST_MACRO_1),
-    COMBO(combo3, ST_MACRO_2),
-    COMBO(combo4, ST_MACRO_3),
-    COMBO(combo5, ST_MACRO_4),
-    COMBO(combo6, ST_MACRO_5),
-    COMBO(combo7, ST_MACRO_6),
-    COMBO(combo8, ST_MACRO_7),
-    COMBO(combo9, ST_MACRO_8),
-    COMBO(combo10, ST_MACRO_9),
-    COMBO(combo11, ST_MACRO_10),
-    COMBO(combo12, KC_ESCAPE),
-    COMBO(combo13, KC_Q),
-    COMBO(combo14, KC_ESCAPE),
+    COMBO(combo1, ST_MACRO_1),
+    COMBO(combo2, ST_MACRO_2),
+    COMBO(combo3, ST_MACRO_3),
+    COMBO(combo4, ST_MACRO_4),
+    COMBO(combo5, ST_MACRO_5),
+    COMBO(combo6, ST_MACRO_6),
+    COMBO(combo7, ST_MACRO_7),
+    COMBO(combo8, ST_MACRO_8),
+    COMBO(combo9, ST_MACRO_9),
+    COMBO(combo10, ST_MACRO_10),
+    COMBO(combo11, KC_ESCAPE),
+    COMBO(combo12, KC_Q),
 };
 
-uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
-    switch (keycode) {
-        case KC_W:
-            return TAPPING_TERM -10;
-        default:
-            return TAPPING_TERM;
+bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode, keyrecord_t *record) {
+    uint8_t layer = get_highest_layer(layer_state | default_layer_state);
+    switch (combo_index) {
+        case 0:
+            return layer == 0;
+        case 1:
+            return layer == 0;
+        case 2:
+            return layer == 0;
+        case 3:
+            return layer == 0;
+        case 4:
+            return layer == 0;
+        case 5:
+            return layer == 0;
+        case 6:
+            return layer == 0;
+        case 7:
+            return layer == 0;
+        case 8:
+            return layer == 0;
+        case 9:
+            return layer == 0;
+        case 10:
+            return layer == 0;
+        case 11:
+            return layer == 0;
+        case 12:
+            return layer == 0;
     }
+    return true;
 }
+
 
 
 extern rgb_config_t rgb_matrix_config;
