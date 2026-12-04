@@ -181,6 +181,17 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
 #    endif
 #endif
 
+#ifdef COMBO_MUST_HOLD_PER_COMBO
+// Space + . sends LCTL(KC_Q), which the Apple swap turns into Cmd+Q, and ". " ends every sentence:
+// a fast roll puts both keys down within COMBO_TERM. Fire that combo only after both keys are held
+// for COMBO_HOLD_TERM; a roll releases a key first, so QMK drops the combo and types ". " instead.
+// Matched on the output, not the index, because Oryx renumbers combos when the list changes.
+bool get_combo_must_hold(uint16_t combo_index, combo_t *combo) {
+    (void)combo_index;
+    return combo->keycode == LCTL(KC_Q);
+}
+#endif
+
 bool is_flow_tap_key(uint16_t keycode) {
     if (get_mods() & (MOD_MASK_CTRL | MOD_MASK_ALT | MOD_MASK_GUI)) {
         return false;
