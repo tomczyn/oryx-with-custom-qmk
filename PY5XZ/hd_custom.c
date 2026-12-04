@@ -192,6 +192,27 @@ bool get_combo_must_hold(uint16_t combo_index, combo_t *combo) {
 }
 #endif
 
+#ifdef COMBO_TERM_PER_COMBO
+#    ifndef HD_LETTER_COMBO_TERM
+#        define HD_LETTER_COMBO_TERM 30
+#    endif
+#    ifndef ZSA_SAFE_RANGE
+#        define ZSA_SAFE_RANGE SAFE_RANGE
+#    endif
+// Letter combos (Oryx macros such as rz/cz/qu, or a single letter such as q) sit on keys that also
+// form common rolls: L+D is rz, and ld/dl rolls can land inside the 50 ms COMBO_TERM. Narrow their
+// window so fast rolls type normally. Thumb combos keep COMBO_TERM: they exist to catch sloppy
+// presses. Matched on the output, not the index, because Oryx renumbers combos.
+uint16_t get_combo_term(uint16_t combo_index, combo_t *combo) {
+    (void)combo_index;
+    const uint16_t kc = combo->keycode;
+    if ((kc >= ZSA_SAFE_RANGE && kc <= QK_USER_MAX) || (kc >= KC_A && kc <= KC_Z)) {
+        return HD_LETTER_COMBO_TERM;
+    }
+    return COMBO_TERM;
+}
+#endif
+
 bool is_flow_tap_key(uint16_t keycode) {
     if (get_mods() & (MOD_MASK_CTRL | MOD_MASK_ALT | MOD_MASK_GUI)) {
         return false;
