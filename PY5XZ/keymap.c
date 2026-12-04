@@ -33,11 +33,16 @@ enum custom_keycodes {
   COMBO_POS_21,
   COMBO_POS_22,
   COMBO_POS_23,
+  COMBO_POS_24,
+  COMBO_POS_25,
   COMBO_POS_33,
   COMBO_POS_34,
   COMBO_POS_44,
   COMBO_POS_45,
+  COMBO_POS_46,
   COMBO_POS_47,
+  COMBO_POS_50,
+  COMBO_POS_51,
 };
 
 
@@ -90,8 +95,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_NO,          KC_NO,          KC_NO,          KC_NO,          KC_NO,          KC_NO,                                          KC_NO,          KC_NO,          KC_NO,          KC_NO,          KC_NO,          KC_NO,          
     KC_NO,          KC_NO,          COMBO_POS_8,    COMBO_POS_9,    COMBO_POS_10,   COMBO_POS_11,                                   KC_NO,          COMBO_POS_33,   COMBO_POS_34,   KC_NO,          KC_NO,          KC_NO,          
     KC_NO,          KC_NO,          COMBO_POS_14,   COMBO_POS_15,   COMBO_POS_16,   KC_NO,                                          KC_NO,          KC_NO,          KC_NO,          KC_NO,          KC_NO,          KC_NO,          
-    KC_NO,          KC_NO,          COMBO_POS_20,   COMBO_POS_21,   COMBO_POS_22,   COMBO_POS_23,                                   COMBO_POS_44,   COMBO_POS_45,   KC_NO,          COMBO_POS_47,   KC_NO,          KC_NO,          
-                                                    KC_NO,          KC_NO,                                          KC_NO,          KC_NO
+    KC_NO,          KC_NO,          COMBO_POS_20,   COMBO_POS_21,   COMBO_POS_22,   COMBO_POS_23,                                   COMBO_POS_44,   COMBO_POS_45,   COMBO_POS_46,   COMBO_POS_47,   KC_NO,          KC_NO,          
+                                                    COMBO_POS_24,   COMBO_POS_25,                                   COMBO_POS_50,   COMBO_POS_51
   ),
 };
 
@@ -116,6 +121,13 @@ const uint16_t PROGMEM combo9[] = { COMBO_POS_14, COMBO_POS_16, COMBO_END};
 const uint16_t PROGMEM combo10[] = { COMBO_POS_14, COMBO_POS_15, COMBO_END};
 const uint16_t PROGMEM combo11[] = { COMBO_POS_44, COMBO_POS_45, COMBO_END};
 const uint16_t PROGMEM combo12[] = { COMBO_POS_33, COMBO_POS_34, COMBO_END};
+const uint16_t PROGMEM combo13[] = { COMBO_POS_24, COMBO_POS_22, COMBO_END};
+const uint16_t PROGMEM combo14[] = { COMBO_POS_24, COMBO_POS_23, COMBO_END};
+const uint16_t PROGMEM combo15[] = { COMBO_POS_50, COMBO_POS_45, COMBO_END};
+const uint16_t PROGMEM combo16[] = { COMBO_POS_50, COMBO_POS_46, COMBO_END};
+const uint16_t PROGMEM combo17[] = { COMBO_POS_50, COMBO_POS_25, COMBO_END};
+const uint16_t PROGMEM combo18[] = { COMBO_POS_44, COMBO_POS_45, COMBO_END};
+const uint16_t PROGMEM combo19[] = { COMBO_POS_51, COMBO_POS_33, COMBO_END};
 
 combo_t key_combos[COMBO_COUNT] = {
     COMBO(combo0, ST_MACRO_0),
@@ -131,6 +143,13 @@ combo_t key_combos[COMBO_COUNT] = {
     COMBO(combo10, ST_MACRO_10),
     COMBO(combo11, KC_ESCAPE),
     COMBO(combo12, KC_Q),
+    COMBO(combo13, LGUI(KC_SPACE)),
+    COMBO(combo14, LCTL(KC_SPACE)),
+    COMBO(combo15, KC_LBRC),
+    COMBO(combo16, KC_RBRC),
+    COMBO(combo17, KC_TAB),
+    COMBO(combo18, KC_BSPC),
+    COMBO(combo19, LCTL(KC_Q)),
 };
 
 bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode, keyrecord_t *record) {
@@ -161,6 +180,20 @@ bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode
         case 11:
             return layer == 0;
         case 12:
+            return layer == 0;
+        case 13:
+            return layer == 0;
+        case 14:
+            return layer == 0;
+        case 15:
+            return layer == 0;
+        case 16:
+            return layer == 0;
+        case 17:
+            return layer == 0;
+        case 18:
+            return layer == 1;
+        case 19:
             return layer == 0;
     }
     return true;
